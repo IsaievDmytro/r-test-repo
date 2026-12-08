@@ -1,0 +1,22 @@
+Прізвище: Ісаєв (Ісаєв Дмитро, група УМ-з31)
+
+Що робить цей код:
+Код на мові R рахує для трьох рекламних кампаній (умовні дані) два показники -
+CTR (клікабельність, %) і CPC (ціна одного кліка), виводить їх таблицею
+і будує стовпчикову діаграму CTR. Код можна скопіювати і запустити в RStudio.
+
+# ---------- код на R ----------
+
+campaign    <- c("Meta", "TikTok", "Google Ads")
+impressions <- c(120000, 95000, 40000)   # покази
+clicks      <- c(1800, 1100, 1250)       # кліки
+cost        <- c(540, 330, 625)          # витрати, $
+
+ctr <- round(clicks / impressions * 100, 2)   # CTR, %
+cpc <- round(cost / clicks, 2)                # CPC, $
+
+result <- data.frame(campaign, impressions, clicks, cost, ctr, cpc)
+print(result)
+
+barplot(ctr, names.arg = campaign, col = "steelblue",
+        main = "CTR за кампаніями, %", ylab = "CTR, %")
